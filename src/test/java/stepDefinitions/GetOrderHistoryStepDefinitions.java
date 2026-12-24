@@ -12,11 +12,10 @@ public class GetOrderHistoryStepDefinitions {
 		GetOrdersService.GetOrdersDataForUser();
 	}
 	
-	@Then("Validate the configured response for order history API.")
-	public void validate_configured_order_history_response() {
-		String statusCode = requiredEnvironmentVariable("ORDERHISTORY_EXPECTED_STATUS");
+	@Then("Validate the {int} and message returned by get order history API.")
+	public void validate_configured_order_history_response(int statusCode) {
 		String message = requiredEnvironmentVariable("ORDERHISTORY_EXPECTED_MESSAGE");
-		ResponseValidationService.ValidateResponse(Integer.parseInt(statusCode.trim()), message);
+		ResponseValidationService.ValidateResponse(statusCode, message);
 	}
 
     private static String requiredEnvironmentVariable(String name) {
