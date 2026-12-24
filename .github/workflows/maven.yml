@@ -60,7 +60,7 @@ jobs:
           REPORT_TITLE: ${{ vars.REPORT_TITLE || secrets.REPORT_TITLE || 'API BDD Test Results' }}
           REPORT_AUTHOR: ${{ vars.REPORT_AUTHOR || secrets.REPORT_AUTHOR || github.repository_owner }}
         run: |
-          for name in BASE_URI LOGIN_ENDPOINT FILTER_ENDPOINT ORDERHISTORY_ENDPOINT ADD_TO_CART_ENDPOINT REMOVE_FROM_CART USER_EMAIL USER_PASSWORD ORDERHISTORY_EXPECTED_STATUS ORDERHISTORY_EXPECTED_MESSAGE; do
+          for name in BASE_URI LOGIN_ENDPOINT FILTER_ENDPOINT ORDERHISTORY_ENDPOINT ADD_TO_CART_ENDPOINT REMOVE_FROM_CART USER_EMAIL USER_PASSWORD ORDERHISTORY_EXPECTED_MESSAGE; do
             if [[ -z "${!name}" ]]; then
               echo "::error::Missing required configuration: $name"
               exit 1
