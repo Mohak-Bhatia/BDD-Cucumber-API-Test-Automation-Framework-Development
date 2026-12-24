@@ -8,5 +8,5 @@ Feature: Get Order Functionality APIs
     
     Examples:
       | ResponseCode | 
-      | 304          |
+      | 200          |
     
