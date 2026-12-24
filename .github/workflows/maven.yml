@@ -55,7 +55,6 @@ jobs:
           REMOVE_FROM_CART: ${{ vars.REMOVE_FROM_CART || secrets.REMOVE_FROM_CART }}
           USER_EMAIL: ${{ secrets.USER_EMAIL }}
           USER_PASSWORD: ${{ secrets.USER_PASSWORD }}
-          ORDERHISTORY_EXPECTED_STATUS: ${{ vars.ORDERHISTORY_EXPECTED_STATUS }}
           ORDERHISTORY_EXPECTED_MESSAGE: ${{ vars.ORDERHISTORY_EXPECTED_MESSAGE }}
           REPORT_PATH: TestReports/
           REPORT_TITLE: ${{ vars.REPORT_TITLE || secrets.REPORT_TITLE || 'API BDD Test Results' }}
