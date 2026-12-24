@@ -7,14 +7,24 @@ on:
     # Runs at 3:30 AM UTC, which is 9:00 AM IST
     # Monday to Friday
     - cron: '30 3 * * 1-5'
-  
+
   # Allow manual trigger from Actions tab
   workflow_dispatch:
 
 jobs:
   test:
+    name: API suite - ${{ matrix.environment }}
     runs-on: ubuntu-latest
-    
+    strategy:
+      fail-fast: false
+      matrix:
+        environment:
+          - test-user-1
+          - test-user-2
+
+    # Each environment must define its own USER_EMAIL and USER_PASSWORD secrets.
+    environment: ${{ matrix.environment }}
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v3
@@ -33,31 +43,48 @@ jobs:
           mkdir -p ~/.m2
           echo '<settingsSecurity><master>ignored</master></settingsSecurity>' > ~/.m2/settings-security.xml
       
-      - name: Run Cucumber Filter Feature Tests
-        # Pass environment variables from GitHub Secrets
+      - name: Run complete API BDD suite
+        # Shared endpoints may be repository variables or existing secrets.
+        # Credentials and order-history expectations belong to each environment.
         env:
-          BASE_URI: ${{ secrets.BASE_URI }}
-          LOGIN_ENDPOINT: ${{ secrets.LOGIN_ENDPOINT }}
-          FILTER_ENDPOINT: ${{ secrets.FILTER_ENDPOINT }}
+          BASE_URI: ${{ vars.BASE_URI || secrets.BASE_URI }}
+          LOGIN_ENDPOINT: ${{ vars.LOGIN_ENDPOINT || secrets.LOGIN_ENDPOINT }}
+          FILTER_ENDPOINT: ${{ vars.FILTER_ENDPOINT || secrets.FILTER_ENDPOINT }}
+          ORDERHISTORY_ENDPOINT: ${{ vars.ORDERHISTORY_ENDPOINT || secrets.ORDERHISTORY_ENDPOINT }}
+          ADD_TO_CART_ENDPOINT: ${{ vars.ADD_TO_CART_ENDPOINT || secrets.ADD_TO_CART_ENDPOINT }}
+          REMOVE_FROM_CART: ${{ vars.REMOVE_FROM_CART || secrets.REMOVE_FROM_CART }}
           USER_EMAIL: ${{ secrets.USER_EMAIL }}
           USER_PASSWORD: ${{ secrets.USER_PASSWORD }}
-          REPORT_PATH: ${{ secrets.REPORT_PATH }}
-          REPORT_TITLE: ${{ secrets.REPORT_TITLE }}
-          REPORT_AUTHOR: ${{ secrets.REPORT_AUTHOR }}
+          ORDERHISTORY_EXPECTED_STATUS: ${{ vars.ORDERHISTORY_EXPECTED_STATUS }}
+          ORDERHISTORY_EXPECTED_MESSAGE: ${{ vars.ORDERHISTORY_EXPECTED_MESSAGE }}
+          REPORT_PATH: TestReports/
+          REPORT_TITLE: ${{ vars.REPORT_TITLE || secrets.REPORT_TITLE || 'API BDD Test Results' }}
+          REPORT_AUTHOR: ${{ vars.REPORT_AUTHOR || secrets.REPORT_AUTHOR || github.repository_owner }}
         run: |
-          echo "🚀 Starting API BDD Tests with environment variables..."
-          mvn clean test
-      
+          for name in BASE_URI LOGIN_ENDPOINT FILTER_ENDPOINT ORDERHISTORY_ENDPOINT ADD_TO_CART_ENDPOINT REMOVE_FROM_CART USER_EMAIL USER_PASSWORD ORDERHISTORY_EXPECTED_STATUS ORDERHISTORY_EXPECTED_MESSAGE; do
+            if [[ -z "${!name}" ]]; then
+              echo "::error::Missing required configuration: $name"
+              exit 1
+            fi
+          done
+          mvn --batch-mode clean test
+
       - name: Upload test results (Always)
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: cucumber-test-reports
-          path: TestReports/
+          name: cucumber-test-reports-${{ matrix.environment }}
+          path: |
+            TestReports/
+            target/surefire-reports/
           retention-days: 30
       
       - name: Publish Test Report Summary
         if: always()
+        env:
+          TEST_ACCOUNT: ${{ matrix.environment }}
+          TEST_JOB_STATUS: ${{ job.status }}
         run: |
-          echo "✅ Test execution completed"
-          echo "📊 Reports available in artifacts"
+          echo "### API suite: $TEST_ACCOUNT" >> "$GITHUB_STEP_SUMMARY"
+          echo "Job status: $TEST_JOB_STATUS" >> "$GITHUB_STEP_SUMMARY"
+          echo "Reports: cucumber-test-reports-$TEST_ACCOUNT" >> "$GITHUB_STEP_SUMMARY"

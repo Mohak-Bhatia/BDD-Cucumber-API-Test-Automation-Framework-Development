@@ -26,8 +26,10 @@ public class Hooks {
     private static String accessToken;
     private static ExtentReports report = Report.TestReport();
     private static final Map<String, ExtentTest> tests = new ConcurrentHashMap<>();
+    private static String UserId;
 
-    @BeforeAll
+	
+	@BeforeAll
     public static void beforeAll() {
         Response response = given()
             .header("Content-Type","application/json").body(UserLoginCredentials.LoginCredentials())
@@ -42,11 +44,17 @@ public class Hooks {
         assertEquals(jp.getString("message"), "Login Successfully"); 
 
         accessToken = jp.getString("token");
+        UserId = jp.getString("userId");
+        
     }
 
     public static String getAccessToken() {
         return accessToken;
     }
+    
+    public static String getUserId() {
+		return UserId;
+	}
     
     @Before
     public void beforeTest(Scenario scenario) {

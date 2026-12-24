@@ -1,10 +1,14 @@
 builders\ResponseBuilder.class
-pojo\FilterFunctionalityDataBuild.class
 builders\RequestBuilder.class
-stepDefinitions\Hooks.class
-pojo\UserLoginCredentials.class
+stepDefinitions\CartStepDefinitions.class
 stepDefinitions\FilterStepDefinitions.class
 service\ResponseValidationService.class
 builders\ResponseValidator.class
+pojo\AddToCartDataBuild.class
+service\RemoveFromCartService.class
+pojo\FilterFunctionalityDataBuild.class
+stepDefinitions\Hooks.class
+pojo\UserLoginCredentials.class
 service\FilterService.class
+service\AddToCartService.class
 runner\TestRunner.class

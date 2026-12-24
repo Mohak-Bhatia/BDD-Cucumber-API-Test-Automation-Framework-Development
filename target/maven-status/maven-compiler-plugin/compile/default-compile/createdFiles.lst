@@ -1,5 +1,6 @@
-propertiesFetcher\ConfigReader.class
+TestData\AddToCartData.class
+TestData\AddToCartData$Product.class
+utils\Report.class
 TestData\FilterFunctionalityData.class
 TestData\LoginData.class
 propertiesFetcher\FetchResources.class
-utils\Report.class
