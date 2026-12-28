@@ -45,7 +45,7 @@ public class CartStepDefinitions {
                     product.get("productTotalOrders"),
                     Integer.valueOf(product.get("productVersion")));
 
-            ResponseValidationService.ValidateResponse(expectedStatusCode, expectedMessage);
+            ResponseValidationService.ValidateResponse(expectedStatusCode, expectedMessage, "addToCartSchema.json");
         }
     }
 
@@ -56,6 +56,6 @@ public class CartStepDefinitions {
 
     @Then("Validate the {int} and {string} returned for remove from cart API.")
     public void validate_remove_from_cart_response(int statusCode, String message) {
-        ResponseValidationService.ValidateResponse(statusCode, message);
+        ResponseValidationService.ValidateResponse(statusCode, message, "removeFromCartSchema.json");
     }
 }

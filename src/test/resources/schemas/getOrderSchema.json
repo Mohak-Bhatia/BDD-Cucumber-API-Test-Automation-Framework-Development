@@ -1,0 +1,100 @@
+
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "type": "object",
+  "properties": {
+    "data": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "_id": {
+            "type": "string"
+          },
+          "orderById": {
+            "type": "string"
+          },
+          "orderBy": {
+            "type": "string",
+            "format": "email"
+          },
+          "productOrderedId": {
+            "type": "string"
+          },
+          "productName": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "productDescription": {
+            "type": "string"
+          },
+          "productImage": {
+            "type": "string"
+          },
+          "orderDate": {
+            "type": ["string", "null"]
+          },
+          "orderPrice": {
+            "type": "string"
+          },
+          "__v": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "_id",
+          "orderById",
+          "orderBy",
+          "productOrderedId",
+          "productName",
+          "country",
+          "productDescription",
+          "productImage",
+          "orderDate",
+          "orderPrice",
+          "__v"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "count": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "message": {
+      "type": "string"
+    }
+  },
+  "required": ["data", "message"],
+  "additionalProperties": false,
+  "oneOf": [
+    {
+      "properties": {
+        "data": {
+          "maxItems": 0
+        },
+        "message": {
+          "enum": ["No Orders"]
+        }
+      },
+      "not": {
+        "required": ["count"]
+      }
+    },
+    {
+      "properties": {
+        "data": {
+          "minItems": 1
+        },
+        "message": {
+          "enum": [
+            "Orders fetched for customer Successfully"
+          ]
+        }
+      },
+      "required": ["count"]
+    }
+  ]
+}

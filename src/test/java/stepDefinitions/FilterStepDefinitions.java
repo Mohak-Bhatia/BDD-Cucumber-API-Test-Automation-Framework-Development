@@ -19,7 +19,7 @@ public class FilterStepDefinitions {
 
 	@Then("I Validate the {int} and {string}")
 	public void i_validate_the_response_code_and_response_message(int StatusCode, String message) {
-		ResponseValidationService.ValidateResponse(StatusCode, message);
+		ResponseValidationService.ValidateResponse(StatusCode, message, "filterProductSchema.json");
 	}
 
 	@Given("I enter the price range with {int} and {int}")

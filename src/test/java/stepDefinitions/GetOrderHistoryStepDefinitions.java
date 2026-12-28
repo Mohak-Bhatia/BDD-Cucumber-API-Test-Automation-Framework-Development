@@ -15,7 +15,7 @@ public class GetOrderHistoryStepDefinitions {
 	@Then("Validate the {int} and message returned by get order history API.")
 	public void validate_configured_order_history_response(int statusCode) {
 		String message = requiredEnvironmentVariable("ORDERHISTORY_EXPECTED_MESSAGE");
-		ResponseValidationService.ValidateResponse(statusCode, message);
+		ResponseValidationService.ValidateResponse(statusCode, message, "getOrderSchema.json");
 	}
 
     private static String requiredEnvironmentVariable(String name) {
